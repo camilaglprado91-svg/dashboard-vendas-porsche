@@ -1,43 +1,42 @@
 # Porsche em Perspectiva
 
-Projeto educacional de Camila Prado para o desafio da DIO. O painel interativo parte de 100 vendas da planilha do curso. Para testar localmente, abra [index.html](index.html) no navegador. Os gráficos e filtros funcionam offline.
+Sou Camila Prado. Neste projeto da DIO, parti de uma planilha com 100 vendas de veículos Porsche para responder a três perguntas comerciais. Quis que quem abrisse o painel pudesse investigar uma pergunta própria também, por exemplo, como muda o ranking das famílias quando seleciono apenas a Califórnia?
 
-Painel interativo em https://camilaglprado91-svg.github.io/dashboard-vendas-porsche/
+[Abrir o painel interativo](https://camilaglprado91-svg.github.io/dashboard-vendas-porsche/)
 
-## Perguntas de negócio
+## Minhas perguntas de negócio
 
-| Pergunta | Por que analisar | Resultado com toda a base |
+| O que eu quis saber | Por que escolhi essa pergunta | O que encontrei nas 100 vendas |
 | --- | --- | --- |
-| Quais famílias de modelos geram mais receita? | Orienta a análise do portfólio pelo valor vendido. | A família 911 lidera com US$ 4.272.700,00. |
-| Onde se concentram as vendas? | Identifica estados com maior volume na amostra. | Califórnia lidera com 16 vendas, seguida pelo Texas com 14. |
-| Como os clientes pagam? | Mostra quais meios de pagamento são mais utilizados. | Wire Transfer aparece em 26 das 100 vendas. |
+| Qual família Porsche responde pela maior receita? | Quero comparar o peso de cada família no faturamento e ver se a ordem muda quando conto veículos vendidos. | A família 911 lidera em receita, com US$ 4.272.700,00. |
+| Em quais estados se concentra o maior número de vendas? | Quero saber onde há mais transações antes de investigar cidades ou modelos específicos. | A Califórnia lidera com 16 vendas, seguida pelo Texas com 14. |
+| Qual forma de pagamento aparece com mais frequência? | Quero entender como os clientes dessa amostra costumam pagar e se o padrão muda entre modelos. | Wire Transfer aparece em 26 das 100 vendas. |
 
-A receita é a soma dos preços de venda. O ticket médio divide a receita pela quantidade de vendas do recorte. A base inteira soma US$ 12.827.800,50. O painel apresenta até cinco estados por volume, com desempate alfabético.
+## Como orientei a construção do painel
 
-## Da planilha ao painel
+Usei o ChatGPT com o Codex para transformar a planilha em um painel HTML. A IA me auxiliou na implementação dos filtros, dos gráficos e dos cálculos. Escolhi um arquivo HTML único porque posso abri-lo no navegador, inclusive offline, e publicar a mesma página no GitHub Pages.
 
-A aba Sanitized contém valores brutos e tratados. Foram extraídos os valores tratados de modelo, ano do modelo, preço, cidade, estado e pagamento, além da data sanitizada da venda. Ano e preço foram convertidos em números. Os 100 registros e seus sete campos podem ser conferidos em [vendas.csv](vendas.csv). Dados de clientes e vendedores foram omitidos. A receita é calculada em centavos.
+**Meu pedido à IA, em versão consolidada**
 
-O primeiro termo do modelo distingue as seis famílias presentes na planilha. O filtro conserva a versão completa de cada veículo. O ano identifica o modelo do carro. A coluna de data da venda contém 24 registros INVALID e essas vendas aparecem como “Sem data” na tabela de detalhes. Todas as 100 vendas contribuem para os indicadores. As categorias Wire Transfer e Bank Transfer permanecem distintas, conforme a classificação do curso.
+> Quero um painel para explorar as 100 vendas da planilha. Mostre a receita em dólares, a quantidade de vendas e o ticket médio. Quero descobrir quais famílias geram mais receita, quais estados vendem mais e como os clientes pagam. Permita que eu combine filtros de modelo, estado, cidade, ano do modelo e forma de pagamento. Quando eu mudar um filtro, atualize os gráficos e mostre quais vendas entraram naquele resultado.
 
-## Construção com IA
+Depois de abrir a primeira versão no celular, pedi para retirar o texto explicativo abaixo do título. Preferi identificar a planilha no rodapé, perto da tabela, onde também faz sentido explicar por que algumas vendas aparecem como “Sem data”.
 
-O painel foi implementado com assistência de ChatGPT/Codex a partir do enunciado e da planilha. O trabalho foi realizado nesta conversa, sem execução separada em Canvas ou comparação entre dois agentes. Um HTML autônomo permite publicar e inspecionar os cálculos sem instalar pacotes.
+Na revisão seguinte, pedi um visual mais fluido, com seletores de cor e gráficos. A versão publicada usa fundo grafite e quatro cores de destaque. No gráfico de famílias, posso alternar entre **Receita** e **Volume**. A rosca mostra as formas de pagamento, as colunas comparam os anos dos modelos e o indicador semicircular mostra qual percentual das 100 vendas está no recorte.
 
-**Especificação reproduzível do pedido à IA, reconstruída a partir do trabalho realizado**
+## Como tratei e interpretei os dados
 
-> Crie um painel em um único HTML com os dados tratados das 100 vendas. Mostre quantidade, receita em USD e ticket médio. Responda quais famílias geram mais receita, onde se concentram as vendas e como os clientes pagam. Inclua filtros combináveis de modelo, estado, cidade, ano do modelo e pagamento. Use barras horizontais legíveis no celular, fundo claro e cabeçalho grafite. Incorpore apenas os campos necessários.
+Parti das colunas já tratadas da aba `Sanitized` da planilha do curso. A base usada no painel reúne sete campos: modelo, ano do modelo, preço, cidade, estado, forma de pagamento e data da venda. Ano e preço foram convertidos em números. A base pública contém apenas os campos de análise. [Consultar as 100 vendas em CSV](vendas.csv)
 
-Ao examinar a planilha, o pedido geral de análise por modelo foi detalhado em dois níveis: agrupar famílias no gráfico e manter versões individuais no filtro. O rótulo de ano foi especificado como “Ano do modelo” e a moeda foi definida como USD. Essas decisões descrevem refinamentos de escopo; a especificação acima resume a implementação.
+- **Modelos.** Para comparar as seis famílias, usei o primeiro termo do nome do modelo. No filtro, posso escolher a versão completa, como Taycan 4S.
+- **Datas.** Encontrei 24 vendas com a data marcada como `INVALID`. Elas aparecem como “Sem data” na tabela e continuam entrando na receita e no volume. O filtro **Ano do modelo** se refere ao veículo.
+- **Receita e ticket médio.** A receita soma os preços em centavos antes da conversão para dólares. O ticket médio divide essa soma pela quantidade de vendas selecionadas.
+- **Rankings.** O gráfico geográfico mostra até cinco estados por volume, com desempate alfabético. Mantive as categorias Wire Transfer e Bank Transfer separadas conforme a planilha do curso.
 
-## Como conferir o resultado
+## Como conferir minha análise
 
-1. Ao abrir, confira as 100 vendas e a receita total de US$ 12.827.800,50.
-2. Em Estado, selecione CA. O painel exibe 16 vendas e recalcula gráficos e indicadores.
-3. Mantendo CA, selecione Boston em Cidade. O painel indica zero vendas para a combinação.
-4. Clique em Limpar filtros para recuperar a base inteira.
+1. Abra o painel. A visão geral apresenta **100 vendas** e **US$ 12.827.800,50** em receita.
+2. Selecione **CA** em **Estado**. O total passa a **16 vendas**, e o indicador mostra **16%** da base.
+3. Com **CA** selecionado, escolha **Boston** em **Cidade**. Essa combinação retorna zero vendas. Use **Limpar filtros** para voltar às 100.
 
-
-## Explorar o painel
-
-Os seletores no topo mudam a cor de destaque e guardam a preferência no navegador quando o armazenamento local está disponível. Em **Desempenho por família**, alterne entre receita em dólares e volume de vendas. A rosca mostra a participação das formas de pagamento. As colunas comparam os anos dos modelos. O indicador semicircular informa qual parcela das 100 vendas permanece após os filtros.
+[Captura da visão geral](visao-geral.jpg) · [Captura com o filtro da Califórnia](filtro-california.jpg) · [Arquivo HTML para uso local](index.html)
