@@ -37,3 +37,7 @@ Ao examinar a planilha, o pedido geral de análise por modelo foi detalhado em d
 3. Mantendo CA, selecione Boston em Cidade. O painel indica zero vendas para a combinação.
 4. Clique em Limpar filtros para recuperar a base inteira.
 
+
+## Explorar o painel
+
+Os seletores no topo mudam a cor de destaque e guardam a preferência no navegador quando o armazenamento local está disponível. Em **Desempenho por família**, alterne entre receita em dólares e volume de vendas. A rosca mostra a participação das formas de pagamento. As colunas comparam os anos dos modelos. O indicador semicircular informa qual parcela das 100 vendas permanece após os filtros.
